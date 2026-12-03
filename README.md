@@ -10,6 +10,8 @@ An Android TV home launcher with a D-pad-friendly interface, six Raptee motorcyc
 
 See the [Android TV installation and update guide](docs/ANDROID_TV_SETUP.md) for wireless pairing, configuring both apps on a new TV, and restoring the previous Home app.
 
+See the [tools and reversible cleanup guide](docs/ANDROID_TV_TOOLS_AND_CLEANUP.md) for downloading ADB, sideloading APKs, and disabling or restoring optional TV apps.
+
 Use JDK 17, Gradle 8.14.3, Android SDK Platform 36, and Android Platform Tools. Set `ANDROID_HOME` to your Android SDK directory.
 
 ```sh

@@ -2,6 +2,8 @@
 
 This repository builds two separate apps. You can install Playlist Loop by itself or install both apps for the custom Home screen.
 
+For tool downloads, sideloading from existing APKs, and optional cleanup, see the [Android TV tools and reversible cleanup guide](ANDROID_TV_TOOLS_AND_CLEANUP.md).
+
 | App | What it adds | Android package |
 | --- | --- | --- |
 | Raptee.HV TV | A remote-friendly Home screen with six bike variants, T30 and T30 Sport specifications, and Playlist Loop and YouTube shortcuts | `com.raptee.tv` |
