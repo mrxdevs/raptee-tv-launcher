@@ -81,6 +81,8 @@ adb -s $tv shell pm list packages --user $tvUser -e $package
 
 ## Optional prompts for a coding assistant
 
+For the full setup in one prompt, see the [coding-agent playbook](CODING_AGENT_PLAYBOOK.md).
+
 These prompts are written for this repo. Replace the placeholder with your own device serial.
 
 ### Inventory first

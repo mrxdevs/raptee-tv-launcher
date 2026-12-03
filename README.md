@@ -14,6 +14,8 @@ See the [Android TV installation and update guide](docs/ANDROID_TV_SETUP.md) for
 
 See the [tools and reversible cleanup guide](docs/ANDROID_TV_TOOLS_AND_CLEANUP.md) for downloading ADB, sideloading APKs, and disabling or restoring optional TV apps.
 
+Use the [coding-agent setup prompt](docs/CODING_AGENT_PLAYBOOK.md) to give any coding agent the full workflow and your own launcher UI reference.
+
 Use JDK 17, Gradle 8.14.3, Android SDK Platform 36, and Android Platform Tools. Set `ANDROID_HOME` to your Android SDK directory.
 
 ```sh
