@@ -2,6 +2,8 @@
 
 An Android TV home launcher with a D-pad-friendly interface, six Raptee motorcycle variants, and offline T30 and T30 Sport spec sheets. The bike carousel advances every four seconds with horizontal slide-in and slide-out transitions.
 
+![Raptee.HV TV Home with six bike choices and shortcuts for Playlist Loop and YouTube](docs/images/android-tv-home.png)
+
 - `launcher/` contains the Android app and its integrations for installed apps, TV inputs, and settings.
 - `raptee-tv/` contains the launcher interface and bundled assets.
 - `playlist/` contains the separate Playlist Loop app.

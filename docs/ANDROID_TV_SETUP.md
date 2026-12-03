@@ -62,12 +62,20 @@ adb -s $tv shell input keyevent KEYCODE_HOME
 
 Verify that pressing **Home** opens Raptee.HV TV. If setting Home fails, open Raptee.HV TV from the TV's app list.
 
+![Raptee.HV TV Home with the bike carousel and the Playlist Loop and YouTube tiles](images/android-tv-home.png)
+
+Press **OK** on a bike color or select **Explore** to check that its model specifications open.
+
+![T30 Sport specifications with performance, warranty, charging, and cluster details](images/android-tv-specifications.png)
+
 ## 5. Configure Playlist Loop
 
 1. Press **Home** and select the first tile, **Playlist Loop**.
 2. Choose **Open playlist** or **Change playlist**. Enter a public or unlisted YouTube playlist link whose videos allow embedded playback.
 3. Once playback begins, press **OK** or **Back** to open the queue. Use **Up**, **Down**, and **OK** to select a video and return to full screen. The volume and mute controls are available above the queue.
 4. Reopen the app and confirm the same playlist starts again. Check that the last video returns to the first.
+
+![Playlist Loop first-run screen with the Open playlist button focused](images/playlist-loop-setup.png)
 
 You can also preconfigure a TV over ADB. Replace `YOUR_PLAYLIST_ID` with the value after `list=` in your playlist link.
 

@@ -53,6 +53,10 @@ adb -s $tv install --no-incremental -r launcher/build/outputs/apk/debug/launcher
 
 If you already have APKs from a trusted build, use their paths in the two install commands. Open both apps from the TV’s app list, test the remote, then follow the [Home setup](ANDROID_TV_SETUP.md#4-set-rapteehv-tv-as-home) and [playlist configuration](ANDROID_TV_SETUP.md#5-configure-playlist-loop) steps. If the firmware blocks changing Home, launch Raptee.HV TV from the TV’s app list and keep the built-in launcher available for recovery.
 
+![Raptee.HV TV Home with Playlist Loop and YouTube shortcuts](images/android-tv-home.png)
+
+![Playlist Loop setup screen where you can open your first playlist](images/playlist-loop-setup.png)
+
 ## 4. Disable and restore an optional app
 
 You can use both Raptee apps without cleaning up system packages. If you want to remove an unused app from your Android TV app list, review its exact package and disable one package at a time. Keep Home, Settings, remote and Bluetooth support, inputs, networking, updates, accessibility, WebView, and any apps or voice features you use enabled.
