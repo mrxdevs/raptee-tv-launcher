@@ -4,8 +4,11 @@ An Android TV home launcher with a D-pad-friendly interface, six Raptee motorcyc
 
 - `launcher/` contains the Android app and its integrations for installed apps, TV inputs, and settings.
 - `raptee-tv/` contains the launcher interface and bundled assets.
+- `playlist/` contains the separate Playlist Loop app.
 
 ## Build and install
+
+See the [Android TV installation and update guide](docs/ANDROID_TV_SETUP.md) for wireless pairing, configuring both apps on a new TV, and restoring the previous Home app.
 
 Use JDK 17, Gradle 8.14.3, Android SDK Platform 36, and Android Platform Tools. Set `ANDROID_HOME` to your Android SDK directory.
 
@@ -15,6 +18,17 @@ adb -s <tv-serial> install -r launcher/build/outputs/apk/debug/launcher-debug.ap
 ```
 
 Open **Raptee.HV TV** from the TV's app list. To open it with the Home button, select it as the Home app in Android TV settings.
+
+## Playlist Loop
+
+The separate `playlist/` app plays a public or unlisted YouTube playlist in a full-screen loop. Enter the link once on the TV. During playback, press Back or OK to open the queue, select a video, or adjust volume. The app remembers the link and audio settings on that TV.
+
+```sh
+gradle :playlist:assembleDebug
+adb -s <tv-serial> install -r playlist/build/outputs/apk/debug/playlist-debug.apk
+```
+
+Open **Playlist Loop** from the first tile on the Raptee.HV TV home screen or from Android TV's app list. Playback uses the [YouTube IFrame Player API](https://developers.google.com/youtube/iframe_api_reference).
 
 ## Specifications and assets
 

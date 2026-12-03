@@ -118,20 +118,17 @@ h1 {
 .favorites { top: 815px; }
 .favorites-header { height: 53px; display: flex; align-items: flex-start; justify-content: space-between; }
 .favorites-header h2 { margin: 0; color: #dbe3e4; font-size: 27px; font-weight: 500; }
-.all-apps { margin-right: 28px; padding: 2px 18px; border-radius: 12px; color: #94a7ab; font-size: 24px; }
 .app-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .app {
   position: relative; height: 112px; display: flex; align-items: center; justify-content: center;
   gap: 12px; border-radius: 18px; border: 1px solid #2b383c; background: var(--card);
 }
 .app:focus { background: #243b3e; }
-.netflix { color: #ee3d44; font: 44px "Raptee Display", sans-serif; }
-.prime { color: #dce8ed; font-size: 34px; font-weight: 500; padding-bottom: 10px; }
-.prime img { position: absolute; left: 174px; top: 72px; }
+.playlist { color: #e5ebec; font-size: 33px; font-weight: 500; }
+.playlist-logo { color: #87e6d4; font: 42px/1 system-ui, sans-serif; }
 .youtube { color: #e5ebec; font-size: 33px; font-weight: 500; padding-right: 5px; }
-.library { color: #b8c7ca; font-size: 28px; gap: 16px; }
 .navigation button[aria-current="page"], .model, .explore span, .finishes button[aria-pressed="true"],
-.favorites-header h2, .prime, .youtube { -webkit-text-stroke: .5px currentColor; }
+.favorites-header h2, .playlist, .youtube { -webkit-text-stroke: .5px currentColor; }
 
 .remote-hints {
   top: 1010px; display: flex; align-items: center; gap: 74px;

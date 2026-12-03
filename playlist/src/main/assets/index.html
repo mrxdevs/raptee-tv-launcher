@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; frame-src https://www.youtube.com; img-src 'self' https://i.ytimg.com; style-src 'self'">
+  <title>Playlist Loop</title>
+  <link rel="stylesheet" href="/player.css">
+  <script src="/player.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span aria-hidden="true">↻</span><h1>Playlist Loop</h1></div>
+    <div class="header-actions">
+      <div id="volume-controls" class="volume-controls" role="group" aria-label="Video volume" hidden>
+        <button data-action="volume-down" aria-label="Lower volume">−</button>
+        <output id="volume-level" aria-live="polite">100%</output>
+        <button data-action="volume-up" aria-label="Raise volume">+</button>
+        <button id="mute" data-action="mute">Mute</button>
+      </div>
+      <button id="change" data-action="edit">Change playlist</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section class="watch" aria-label="Video player">
+      <div class="screen">
+        <div id="empty" class="empty">
+          <span class="play-symbol" aria-hidden="true">▶</span>
+          <h2>Play a YouTube playlist</h2>
+          <p>Enter a public or unlisted playlist link to start.</p>
+          <button id="first-open" class="primary" data-action="edit">Open playlist</button>
+        </div>
+        <div id="embed" class="embed" hidden></div>
+      </div>
+      <div id="controls" class="controls" hidden>
+        <button class="primary" id="play" data-action="play" aria-label="Play video">Play</button>
+        <button data-action="previous" aria-label="Previous video">Previous</button>
+        <button data-action="next" aria-label="Next video">Next</button>
+        <button data-action="expand" id="expand">Full screen</button>
+      </div>
+      <div class="now">
+        <h2 id="now-playing" hidden></h2>
+        <p id="notice" role="status" hidden></p>
+        <button id="external" data-action="youtube" hidden>Open in YouTube</button>
+      </div>
+    </section>
+
+    <aside id="queue" class="queue" aria-label="Playlist">
+      <div class="queue-header">
+        <h2>Playlist</h2>
+        <span class="loop" aria-label="Loop on">↻ Loop on</span>
+      </div>
+      <p id="queue-empty" class="queue-empty">Videos will appear here when a playlist is open.</p>
+      <ol id="video-list" class="video-list"></ol>
+    </aside>
+  </main>
+</body>
+</html>

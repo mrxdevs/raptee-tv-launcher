@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application' version '8.13.2'
+}
+
+android {
+    namespace 'com.raptee.tv.playlist'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.raptee.tv.playlist'
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName '1.2'
+    }
+}

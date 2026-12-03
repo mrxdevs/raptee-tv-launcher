@@ -50,8 +50,7 @@ const specSections = [
 ];
 const carouselDelay = 4000;
 const featuredApps = {
-  netflix: { name: "Netflix", preview: "https://www.netflix.com/" },
-  prime: { name: "Prime Video", preview: "https://www.primevideo.com/" },
+  playlist: { name: "Playlist Loop" },
   youtube: { name: "YouTube", preview: "https://www.youtube.com/" }
 };
 
@@ -171,7 +170,8 @@ window.rapteeStatus = showStatus;
 function launchFeatured(id) {
   const app = featuredApps[id];
   if (native) native.launchFeatured(id);
-  else window.location.assign(app.preview);
+  else if (app.preview) window.location.assign(app.preview);
+  else showStatus("Playlist Loop opens on Android TV.");
 }
 
 function addMessage(message) {
@@ -226,14 +226,9 @@ const panels = {
     return panelClose;
   },
   apps() {
-    panelTitle.textContent = "App library";
-    const apps = native ? JSON.parse(native.getApps()) :
-      Object.keys(featuredApps).map(id => ({ id, name: featuredApps[id].name }));
-    if (!apps.length) {
-      addMessage("No launchable apps found.");
-      return panelClose;
-    }
-    return addChoices(apps, id => native ? native.launchApp(id) : launchFeatured(id));
+    panelTitle.textContent = "Apps";
+    const apps = Object.entries(featuredApps).map(([id, app]) => ({ id, name: app.name }));
+    return addChoices(apps, launchFeatured);
   },
   inputs() {
     panelTitle.textContent = "Inputs";
@@ -340,13 +335,12 @@ function remoteKey(key, repeat) {
     return true;
   }
   if (current.matches("[data-finish]") && key === "ArrowUp") explore.focus();
+  else if (current.matches("[data-finish]") && key === "ArrowDown") favorites.querySelector("button").focus();
   else if (current === explore && key === "ArrowUp") homeTab.focus();
   else if (current === explore && key === "ArrowDown") swatches[selected].focus();
   else if (topbar.contains(current) && key === "ArrowDown") explore.focus();
-  else if (favorites.contains(current) && key === "ArrowUp" && !current.matches(".all-apps")) {
-    if (current.matches(".library")) favorites.querySelector(".all-apps").focus();
-    else swatches[selected].focus();
-  } else nearestButton(current, home.querySelectorAll("header.topbar button, .hero button, .favorites button"), key);
+  else if (favorites.contains(current) && key === "ArrowUp") swatches[selected].focus();
+  else nearestButton(current, home.querySelectorAll("header.topbar button, .hero button, .favorites button"), key);
   return true;
 }
 window.rapteeRemoteKey = remoteKey;

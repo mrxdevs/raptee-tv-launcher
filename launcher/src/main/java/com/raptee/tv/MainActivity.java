@@ -3,7 +3,6 @@ package com.raptee.tv;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
 import android.graphics.Color;
 import android.media.tv.TvInputInfo;
 import android.media.tv.TvInputManager;
@@ -24,9 +23,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 public final class MainActivity extends Activity {
     private static final String HOME_PAGE = "file:///android_asset/index.html";
@@ -112,19 +109,6 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private Map<String, ResolveInfo> launcherApps() {
-        Map<String, ResolveInfo> apps = new LinkedHashMap<>();
-        PackageManager manager = getPackageManager();
-        for (String category : new String[]{Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER}) {
-            Intent intent = new Intent(Intent.ACTION_MAIN).addCategory(category);
-            for (ResolveInfo resolve : manager.queryIntentActivities(intent, 0)) {
-                String packageName = resolve.activityInfo.packageName;
-                if (!getPackageName().equals(packageName)) apps.putIfAbsent(packageName, resolve);
-            }
-        }
-        return apps;
-    }
-
     private void launchApp(String packageName, String label) {
         PackageManager manager = getPackageManager();
         Intent intent = manager.getLeanbackLaunchIntentForPackage(packageName);
@@ -174,30 +158,14 @@ public final class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String getApps() {
-            List<JSONObject> apps = new ArrayList<>();
-            for (Map.Entry<String, ResolveInfo> app : launcherApps().entrySet()) {
-                apps.add(item(app.getKey(), app.getValue().loadLabel(getPackageManager()).toString()));
-            }
-            apps.sort(Comparator.comparing(app -> app.optString("name"), String.CASE_INSENSITIVE_ORDER));
-            return new JSONArray(apps).toString();
-        }
-
-        @JavascriptInterface
         public void launchFeatured(String id) {
             runOnUiThread(() -> {
                 switch (id) {
-                    case "netflix": MainActivity.this.launchApp("com.netflix.ninja", "Netflix"); break;
-                    case "prime": MainActivity.this.launchApp("com.amazon.amazonvideo.livingroom", "Prime Video"); break;
-                    case "youtube": MainActivity.this.launchApp("com.google.android.youtube.tv", "YouTube"); break;
+                    case "playlist": launchApp("com.raptee.tv.playlist", "Playlist Loop"); break;
+                    case "youtube": launchApp("com.google.android.youtube.tv", "YouTube"); break;
                     default: break;
                 }
             });
-        }
-
-        @JavascriptInterface
-        public void launchApp(String id) {
-            runOnUiThread(() -> MainActivity.this.launchApp(id, "This app"));
         }
 
         @JavascriptInterface
