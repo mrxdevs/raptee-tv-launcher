@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raptee.HV TV Home</title>
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" defer></script>
+</head>
+<body>
+  <main class="home" aria-label="Raptee.HV TV Home">
+    <img class="ambient" id="ambient" src="assets/ambient-white.svg" alt="">
+    <header class="topbar">
+      <img class="wordmark" src="assets/wordmark.svg" alt="Raptee.HV">
+      <nav class="navigation" aria-label="Main navigation">
+        <button id="home-tab" aria-current="page">Home</button>
+        <button data-panel="apps">Apps</button>
+        <button data-panel="inputs">Inputs</button>
+      </nav>
+      <time class="clock" id="clock"><span id="clock-time"></span><span id="clock-period"></span></time>
+      <img id="network" class="network" src="assets/wifi.svg" alt="Network connected">
+      <button class="settings" data-panel="settings" aria-label="Settings">
+        <img src="assets/settings.svg" alt="">
+      </button>
+    </header>
+
+    <section class="hero" aria-labelledby="headline">
+      <span class="watermark" aria-hidden="true">T30</span>
+      <img class="bike" id="bike-outgoing" alt="" hidden>
+      <img class="bike" id="bike" src="assets/bike-white.png" alt="Raptee.HV T30 in Arctic White">
+      <div class="hero-copy">
+        <p class="model" id="model">RAPTEE.HV T30</p>
+        <h1 id="headline">Electric<br>Car DNA.</h1>
+        <p class="tagline">High voltage. A whole new ride.</p>
+        <button class="explore" id="explore" data-panel="explore">
+          <span id="explore-label">Explore T30</span>
+          <img src="assets/explore-arrow.svg" alt="">
+        </button>
+        <dl class="specs" id="specs">
+          <div><dt>IDC range (est.)</dt><dd data-spec="range"></dd></div>
+          <div><dt>Top speed</dt><dd data-spec="speed"></dd></div>
+          <div><dt>20–80% DC charge</dt><dd data-spec="dcCharging"></dd></div>
+        </dl>
+      </div>
+      <p class="counter" id="counter" aria-hidden="true">01 / 06</p>
+      <div class="finishes" aria-label="Motorcycle models and colors" role="group">
+        <div class="finish-group" role="group" aria-labelledby="finishes-t30">
+          <span class="finish-model" id="finishes-t30">T30</span>
+          <div class="finish-swatches">
+            <button data-finish="0" aria-pressed="true"><img src="assets/paint-white.svg" alt="">Arctic White</button>
+            <button data-finish="1" aria-pressed="false"><img src="assets/paint-black.svg" alt="">Eclipse Black</button>
+            <button data-finish="2" aria-pressed="false"><img src="assets/paint-grey.svg" alt="">Mercury Grey</button>
+          </div>
+        </div>
+        <div class="finish-group" role="group" aria-labelledby="finishes-sport">
+          <span class="finish-model" id="finishes-sport">T30 Sport</span>
+          <div class="finish-swatches">
+            <button data-finish="3" aria-pressed="false"><img src="assets/paint-white.svg" alt="">Arctic White</button>
+            <button data-finish="4" aria-pressed="false"><img src="assets/paint-black.svg" alt="">Eclipse Black</button>
+            <button data-finish="5" aria-pressed="false"><img src="assets/paint-red.svg" alt="">Horizon Red</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="favorites" aria-labelledby="favorites-title">
+      <div class="favorites-header">
+        <h2 id="favorites-title">Your apps</h2>
+        <button class="all-apps" data-panel="apps">All apps</button>
+      </div>
+      <div class="app-row">
+        <button class="app netflix" data-app="netflix">NETFLIX</button>
+        <button class="app prime" data-app="prime">
+          <span>prime video</span><img src="assets/prime-smile.svg" alt="">
+        </button>
+        <button class="app youtube" data-app="youtube"><img src="assets/youtube-play.svg" alt="">YouTube</button>
+        <button class="app library" data-panel="apps"><img src="assets/app-grid.svg" alt="">App library</button>
+      </div>
+    </section>
+
+    <footer class="remote-hints">
+      <span><kbd class="arrows">‹　›</kbd>Change color</span>
+      <span><kbd class="ok">OK</kbd><span id="ok-hint">Explore bike</span></span>
+      <span class="credit">Raptee R&amp;D</span>
+    </footer>
+
+    <div class="panel-scrim" id="panel-scrim" hidden>
+      <section class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <header class="panel-header"><h2 id="panel-title"></h2><button id="panel-close">Close</button></header>
+        <div id="panel-content"></div>
+      </section>
+    </div>
+    <p class="status" id="status" role="status" hidden></p>
+  </main>
+</body>
+</html>

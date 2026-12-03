@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.application' version '8.13.2'
+}
+
+android {
+    namespace 'com.raptee.tv'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.raptee.tv'
+        minSdk 26
+        targetSdk 34
+        versionCode 7
+        versionName '1.6'
+    }
+}
+
+def homeAssets = tasks.register('prepareHomeAssets', Sync) {
+    from(rootProject.file('raptee-tv')) {
+        include 'index.html', 'home.css', 'home.js', 'assets/bike-*.png', 'assets/sport-white.webp',
+                'assets/sport-black.webp', 'assets/*.svg',
+                'assets/bebas-neue-regular.ttf', 'assets/bebas-neue-OFL.txt', 'assets/helvetica.woff2'
+        exclude 'assets/raptee-logo.svg'
+    }
+    into layout.buildDirectory.dir('generated/homeAssets')
+}
+
+android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/homeAssets'))
+tasks.named('preBuild').configure { dependsOn(homeAssets) }

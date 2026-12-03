@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1460" height="900" viewBox="0 0 1460 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Color-tinted ambient light" cx="730" cy="450" rx="730" ry="450" fill="url(#paint0_radial_0_36)"/>
+<defs>
+<radialGradient id="paint0_radial_0_36" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(730 450) scale(730 450)">
+<stop stop-color="#254E50" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#090D0F" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
